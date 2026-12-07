@@ -6,12 +6,33 @@ portexpose-lite reads one or more Docker Compose files and reports every publish
 
 Docker publishes ports through `nat`/`FORWARD` rules that sit in front of UFW's `INPUT` chain, so `ufw status` can say a port is denied while the container is still reachable. Official behaviour: [Docker packet filtering and firewalls](https://docs.docker.com/network/packet-filtering-firewalls/).
 
-Need a live `docker inspect` of running containers, a check of the host `DOCKER-USER` iptables chain, or JSON output? That is the full [PortExpose](https://py-forge.com/products/portexpose-docker-firewall-auditor?utm_source=github&utm_medium=readme&utm_campaign=portexpose-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=portexpose-lite) ($99, one payment).
+Need a live `docker inspect` of running containers, a check of the host `DOCKER-USER` iptables chain, or JSON output? That is the full [PortExpose](https://py-forge.com/products/portexpose-docker-firewall-auditor?utm_source=github&utm_medium=readme&utm_campaign=portexpose-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=portexpose-lite) ($99, one payment).
 
 - Optional `pip install`, or just download the one file. No Docker socket, no iptables, no network access.
 - Short and long Compose `ports:` syntax, port ranges, `host_ip`, IPv6, and a protocol suffix (`/tcp`, `/udp`).
 - `expose:` is not a published port and is not reported.
 - Exit code `1` when any binding is `HIGH` or `CRITICAL`, so it fits a CI job or a pre-check script. After `pip install`, use `portexpose-lite` in place of `python3 portexpose_lite.py`.
+
+## Demo
+
+![Real terminal output of portexpose-lite — built-in demo, recorded 7 Dec 2026 (Europe/Rome), exit code 1.](docs/demo-output.svg)
+
+Recorded 7 Dec 2026 (Europe/Rome) on this box; real command and output, no simulated results.
+
+```console
+$ python3 portexpose_lite.py --demo
+======================================================================
+ portexpose-lite: Docker Compose published-port report
+======================================================================
+[CRITICAL] db       -> 0.0.0.0:5432  | Sensitive service (PostgreSQL) exposed publicly on wildcard 0.0.0.0:5432
+[CRITICAL] redis    -> 0.0.0.0:6379  | Sensitive service (Redis) exposed publicly on wildcard 0.0.0.0:6379
+[SAFE    ] web      -> 127.0.0.1:8080  | Bound strictly to loopback 127.0.0.1:8080
+[HIGH    ] adminer  -> 0.0.0.0:8081  | Port 8081 exposed publicly on wildcard 0.0.0.0
+======================================================================
+Read-only: no files or firewall rules were changed.
+```
+
+Exit code `1`.
 
 ## Install
 
@@ -133,7 +154,7 @@ Omitted `host_ip` in Compose is treated as `0.0.0.0`, which is also Docker's def
 | `1` | At least one `HIGH` or `CRITICAL` binding |
 | `2` | The file could not be read or parsed |
 
-## portexpose-lite vs PortExpose
+## Lite vs Pro
 
 portexpose-lite reads Compose files and prints a plain-text report. That's it.
 
@@ -154,7 +175,7 @@ Lite is not a strict subset: it exits `1` when a public binding is found (the pa
 
 Neither version changes firewall rules, Compose files, or running containers.
 
-Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=portexpose-lite) ($99, one payment).
+Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=portexpose-lite) ($99, one payment).
 
 ## Limits
 

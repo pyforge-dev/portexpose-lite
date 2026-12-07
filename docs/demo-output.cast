@@ -1,0 +1,12 @@
+{"version":2,"width":88,"height":13,"timestamp":0,"env":{"TERM":"xterm-256color","SHELL":"/bin/bash"}}
+[0.0,"o","$ python3 portexpose_lite.py --demo\n"]
+[0.05,"o","======================================================================\n"]
+[0.1,"o"," portexpose-lite: Docker Compose published-port report\n"]
+[0.15,"o","======================================================================\n"]
+[0.2,"o","[CRITICAL] db       -> 0.0.0.0:5432  | Sensitive service (PostgreSQL) exposed publicly on wildcard 0.0.0.0:5432\n"]
+[0.25,"o","[CRITICAL] redis    -> 0.0.0.0:6379  | Sensitive service (Redis) exposed publicly on wildcard 0.0.0.0:6379\n"]
+[0.3,"o","[SAFE    ] web      -> 127.0.0.1:8080  | Bound strictly to loopback 127.0.0.1:8080\n"]
+[0.35,"o","[HIGH    ] adminer  -> 0.0.0.0:8081  | Port 8081 exposed publicly on wildcard 0.0.0.0\n"]
+[0.4,"o","======================================================================\n"]
+[0.45,"o","Read-only: no files or firewall rules were changed.\n"]
+[0.5,"o","[exit 1]\n"]
