@@ -43,7 +43,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://py-forge.com/products/portexpose-docker-firewall-auditor?utm_source=pypi&utm_medium=project_page&utm_campaign=portexpose-lite"
-Repository = "https://github.com/alessio1999xx-debug/portexpose-lite"
+Repository = "https://github.com/pyforge-dev/portexpose-lite"
 
 [project.scripts]
 portexpose-lite = "portexpose_lite:main"
